@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propiedades de la Materia y Densidad — Aplicaciones Industriales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EA;
+    --paper2:#EFEBDF;
+    --grid-line: rgba(31,42,68,0.07);
+    --ink:#1F2A44;
+    --ink-soft:#5A6580;
+    --accent:#C1432A;
+    --accent-soft:#F1CFC4;
+    --correct:#2E7D6B;
+    --correct-bg:#DFEEE8;
+    --wrong:#B23A2E;
+    --wrong-bg:#F7E3DF;
+    --line:#CFC8B4;
+    --card:#FFFDF8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--grid-line) 27px, var(--grid-line) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, var(--grid-line) 27px, var(--grid-line) 28px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 16px 64px;
+  }
+  .brand{
+    width:100%;
+    max-width:760px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:22px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+  }
+  .brand-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .brand-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  .ruler-wrap{
+    width:100%;
+    max-width:760px;
+    margin-bottom:26px;
+  }
+  .ruler-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.06em;
+    margin-bottom:6px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .ruler{
+    position:relative;
+    display:flex;
+    height:34px;
+    background:var(--card);
+    border:1.5px solid var(--ink);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .tick{
+    flex:1;
+    position:relative;
+    border-right:1px solid var(--line);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    transition:background .25s ease;
+  }
+  .tick:last-child{border-right:none;}
+  .tick::after{
+    content:'';
+    width:1px;
+    height:8px;
+    background:var(--ink-soft);
+  }
+  .tick.major::after{ height:14px; background:var(--ink); }
+  .tick.correct{ background:var(--correct-bg); }
+  .tick.correct::after{ background:var(--correct); height:16px; }
+  .tick.wrong{ background:var(--wrong-bg); }
+  .tick.wrong::after{ background:var(--wrong); height:16px; }
+  .tick.current{ background:var(--accent-soft); }
+  .tick.current::after{ background:var(--accent); height:20px; width:2px; }
+
+  .card{
+    width:100%;
+    max-width:760px;
+    background:var(--card);
+    border:1.5px solid var(--ink);
+    border-radius:4px;
+    padding:36px 38px;
+    box-shadow:5px 5px 0 rgba(31,42,68,0.10);
+  }
+
+  .start h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:28px;
+    line-height:1.25;
+    margin:0 0 10px;
+  }
+  .start p.lead{
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.6;
+    margin:0 0 26px;
+  }
+  .badge-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    padding:5px 10px;
+    border:1px solid var(--ink);
+    border-radius:20px;
+    color:var(--ink);
+  }
+  label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .field{ margin-bottom:18px; }
+  input[type=text]{
+    width:100%;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    padding:12px 14px;
+    border:1.5px solid var(--ink);
+    border-radius:3px;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  input[type=text]:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+
+  button{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border-radius:3px;
+    border:1.5px solid var(--ink);
+    transition:transform .12s ease, background .15s ease;
+  }
+  button:active{ transform:translateY(1px); }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    padding:13px 26px;
+  }
+  .btn-primary:hover{ background:var(--accent); border-color:var(--accent); }
+  .btn-primary:disabled{
+    opacity:.4; cursor:not-allowed; background:var(--ink-soft); border-color:var(--ink-soft);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    padding:11px 22px;
+  }
+  .btn-ghost:hover{ background:var(--paper2); }
+  .err-msg{ color:var(--wrong); font-size:13px; font-family:'IBM Plex Mono',monospace; margin-top:-8px; margin-bottom:14px; display:none;}
+
+  .q-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .q-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .q-text{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:20px;
+    line-height:1.45;
+    margin:0 0 22px;
+  }
+  .q-text .data{ font-family:'IBM Plex Mono', monospace; color:var(--ink); font-weight:600;}
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .option{
+    text-align:left;
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    padding:13px 16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    color:var(--ink);
+    border-radius:3px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .option:hover:not(:disabled){ border-color:var(--ink); background:var(--paper2); }
+  .option .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:50%;
+    width:20px; height:20px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .option.selected-correct{ background:var(--correct-bg); border-color:var(--correct); }
+  .option.selected-correct .tag{ background:var(--correct); color:#fff; border-color:var(--correct);}
+  .option.selected-wrong{ background:var(--wrong-bg); border-color:var(--wrong); }
+  .option.selected-wrong .tag{ background:var(--wrong); color:#fff; border-color:var(--wrong);}
+  .option.reveal-correct{ border-color:var(--correct); }
+  .option:disabled{ cursor:default; }
+
+  .feedback{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:3px;
+    font-size:14px;
+    line-height:1.6;
+    display:none;
+  }
+  .feedback.show{ display:block; }
+  .feedback.ok{ background:var(--correct-bg); border:1px solid var(--correct); color:#1c4d40; }
+  .feedback.bad{ background:var(--wrong-bg); border:1px solid var(--wrong); color:#7a281f; }
+  .feedback .fb-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    display:block;
+    margin-bottom:4px;
+  }
+
+  .nav-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:26px;
+  }
+
+  .result-head{
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .result-head .eyebrow{ display:block; margin-bottom:8px; }
+  .result-head h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:26px;
+    margin:0 0 4px;
+  }
+  .result-head .who{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    font-size:13.5px;
+  }
+  .grade-box{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:36px;
+    margin:26px 0 30px;
+    flex-wrap:wrap;
+  }
+  .grade-circle{
+    width:132px; height:132px;
+    border-radius:50%;
+    border:3px solid var(--ink);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    background:var(--paper);
+  }
+  .grade-circle .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:38px;
+    font-weight:700;
+    line-height:1;
+  }
+  .grade-circle .of{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .stat-list{ display:flex; flex-direction:column; gap:10px; }
+  .stat-row{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.ok{ background:var(--correct); }
+  .dot.bad{ background:var(--wrong); }
+
+  .breakdown{
+    border-top:1.5px dashed var(--line);
+    padding-top:20px;
+    margin-top:8px;
+  }
+  .breakdown h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin:0 0 14px;
+  }
+  .cat-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:7px 0;
+    border-bottom:1px solid var(--grid-line);
+  }
+  .cat-row span:last-child{ color:var(--ink-soft); }
+
+  .result-actions{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+
+  .hidden{ display:none !important; }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .ruler-wrap, .brand, .result-actions{ display:none !important; }
+    .card{ box-shadow:none; border:1px solid #000; }
+  }
+
+  @media (max-width:600px){
+    .card{ padding:26px 20px; }
+    .start h1{ font-size:23px; }
+    .q-text{ font-size:18px; }
+    .grade-box{ gap:20px; }
+  }
+
+  .open-response{
+    width:100%;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    padding:12px 14px;
+    border:1.5px solid var(--ink);
+    border-radius:3px;
+    background:var(--paper);
+    color:var(--ink);
+    margin-top:6px;
+  }
+  .open-response:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .open-response:disabled{ opacity:0.6; cursor:not-allowed; }
+  .tag-razonamiento{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    background:var(--accent-soft);
+    color:var(--accent);
+    padding:2px 10px;
+    border-radius:12px;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .tag-intermedia{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    background:#E8DFF0;
+    color:#6B4C7A;
+    padding:2px 10px;
+    border-radius:12px;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <div class="brand-title">Laboratorio de Precisión</div>
+  <div class="brand-sub">Propiedades de la Materia · Aplicaciones Industriales · v1.0</div>
+</div>
+
+<div class="ruler-wrap" id="rulerWrap" style="display:none;">
+  <div class="ruler-label"><span id="rulerLabel">Pregunta 1 de 17</span><span id="rulerPct">0%</span></div>
+  <div class="ruler" id="ruler"></div>
+</div>
+
+<div class="card">
+
+  <!-- START SCREEN -->
+  <div class="start" id="screenStart">
+    <h1>17 ejercicios aplicados a la industria química y de alimentos</h1>
+    <p class="lead">Pon a prueba tus conocimientos sobre propiedades intensivas y extensivas, tipos de mezclas, sustancias puras y densidad con casos reales de la industria química, alimentaria y farmacéutica.</p>
+    <div class="badge-row">
+      <span class="badge">01–05 Propiedades intensivas/extensivas</span>
+      <span class="badge">06–09 Sustancias puras y mezclas</span>
+      <span class="badge">10–12 Tipos de mezclas</span>
+      <span class="badge">13–17 Densidad (ejercicios numéricos)</span>
+    </div>
+    <div class="field">
+      <label for="inpName">Nombre completo</label>
+      <input type="text" id="inpName" placeholder="Ej. María Fernanda López">
+    </div>
+    <div class="field">
+      <label for="inpGroup">Grupo</label>
+      <input type="text" id="inpGroup" placeholder="Ej. 3°B">
+    </div>
+    <div class="err-msg" id="startErr">Por favor escribe tu nombre y tu grupo antes de comenzar.</div>
+    <button class="btn-primary" id="btnStart">Comenzar actividad →</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screenQuiz" class="hidden">
+    <div class="q-meta">
+      <span class="eyebrow" id="qCategory">Categoría</span>
+      <span class="q-count" id="qCount">Pregunta 1/17</span>
+    </div>
+    <div id="qTagContainer"></div>
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="qOptions"></div>
+    <div id="qOpenContainer" style="display:none; margin-top: 12px;">
+      <input type="text" class="open-response" id="qOpenInput" placeholder="Escribe tu respuesta aquí...">
+    </div>
+    <div class="feedback" id="qFeedback">
+      <span class="fb-title" id="fbTitle"></span>
+      <span id="fbBody"></span>
+    </div>
+    <div class="nav-row">
+      <button class="btn-primary" id="btnNext" disabled>Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screenResult" class="hidden">
+    <div class="result-head">
+      <span class="eyebrow">Resultado final</span>
+      <h1 id="resName">—</h1>
+      <div class="who" id="resGroup">—</div>
+    </div>
+    <div class="grade-box">
+      <div class="grade-circle">
+        <div class="num" id="resGrade">0.0</div>
+        <div class="of">CALIFICACIÓN / 100</div>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="dot ok"></span><span id="resCorrect">0 aciertos</span></div>
+        <div class="stat-row"><span class="dot bad"></span><span id="resWrong">0 errores</span></div>
+        <div class="stat-row" style="color:var(--ink-soft)"><span style="width:11px"></span><span id="resDate"></span></div>
+      </div>
+    </div>
+    <div class="breakdown">
+      <h2>Desglose por categoría</h2>
+      <div id="catBreakdown"></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-ghost" onclick="window.print()">Imprimir / guardar resultado</button>
+      <button class="btn-primary" id="btnRestart">Repetir actividad</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   BANCO DE 17 PREGUNTAS - PROPIEDADES DE LA MATERIA Y DENSIDAD
+   APLICACIONES INDUSTRIALES
+   ========================================================= */
+const QUESTIONS = [
+  // ---- 1-5: Propiedades intensivas y extensivas ----
+  { cat:"Propiedades intensivas/extensivas", dificultad:"Fácil",
+    text:'En una planta procesadora de alimentos, se recibe un lote de 500 kg de leche y otro de 50 kg del mismo tipo de leche. ¿Cuál de las siguientes propiedades será <b>diferente</b> entre ambos lotes?',
+    options:["Densidad","Punto de ebullición","Masa","Concentración de grasa"], correct:2,
+    fb:"La masa es una propiedad extensiva que depende de la cantidad de materia. Los dos lotes tienen masas diferentes (500 kg vs 50 kg), mientras que la densidad, punto de ebullición y concentración son propiedades intensivas que no cambian." },
+  { cat:"Propiedades intensivas/extensivas", dificultad:"Fácil",
+    text:'En la industria farmacéutica, se produce un principio activo que tiene un punto de fusión de 78°C. Si se divide el lote en dos partes iguales, el punto de fusión de cada parte será:',
+    options:["39°C","78°C","156°C","Depende de la cantidad"], correct:1,
+    fb:"El punto de fusión es una propiedad intensiva, por lo que no depende de la cantidad de muestra. Cada parte fundirá a 78°C." },
+  { cat:"Propiedades intensivas/extensivas", dificultad:"Intermedia",
+    text:'En la industria química, se tiene un tanque con 1000 L de etanol. Se toman dos muestras: una de 50 mL y otra de 200 mL. ¿Qué propiedad será igual en ambas muestras?',
+    options:["Volumen","Masa","Densidad","Peso"], correct:2,
+    fb:"La densidad es una propiedad intensiva; no depende de la cantidad de sustancia. Ambas muestras, al ser del mismo material (etanol), tienen la misma densidad." },
+  { cat:"Propiedades intensivas/extensivas", dificultad:"Razonamiento",
+    text:'En una refinería, se tiene un barril de 200 L de petróleo crudo y una muestra de 5 L del mismo petróleo. Si se mide la viscosidad (resistencia a fluir) en ambos, ¿qué resultado se espera y por qué?',
+    options:["Será diferente porque la muestra es más pequeña","Será la misma porque la viscosidad es intensiva","Será mayor en el barril por su mayor volumen","No se puede determinar"], correct:1,
+    fb:"La viscosidad es una propiedad intensiva que no depende de la cantidad de sustancia. La muestra de 5 L tendrá la misma viscosidad que el barril de 200 L, ya que es el mismo petróleo." },
+  { cat:"Propiedades intensivas/extensivas", dificultad:"Razonamiento",
+    text:'En la industria alimentaria, se elaboran dos lotes de mermelada de fresa. Un lote pesa 100 kg y el otro 250 kg. Un técnico afirma que la densidad de la mermelada será mayor en el lote de 250 kg porque tiene más masa. ¿Es correcta esta afirmación?',
+    options:["Sí, porque a mayor masa mayor densidad","No, la densidad es intensiva y no depende de la masa","Sí, porque la densidad es extensiva","Depende de la temperatura"], correct:1,
+    fb:"La densidad es una propiedad intensiva. No importa la cantidad de mermelada; si es la misma receta y proceso, la densidad será la misma en ambos lotes." },
+
+  // ---- 6-9: Sustancias puras y mezclas ----
+  { cat:"Sustancias puras y mezclas", dificultad:"Fácil",
+    text:'En la industria química, se utiliza <b>agua destilada</b> para preparar soluciones. El agua destilada es un ejemplo de:',
+    options:["Sustancia pura","Mezcla homogénea","Mezcla heterogénea","Compuesto orgánico"], correct:0,
+    fb:"El agua destilada (H₂O) es una sustancia pura porque está formada por un solo tipo de molécula y tiene propiedades fijas y definidas." },
+  { cat:"Sustancias puras y mezclas", dificultad:"Fácil",
+    text:'En la industria alimentaria, la <b>leche</b> que consumimos es un ejemplo de:',
+    options:["Sustancia pura","Mezcla homogénea","Mezcla heterogénea","Elemento"], correct:1,
+    fb:"La leche es una mezcla homogénea (coloidal) compuesta por agua, grasas, proteínas, lactosa y minerales, que no se distinguen a simple vista." },
+  { cat:"Sustancias puras y mezclas", dificultad:"Intermedia",
+    text:'En una planta farmacéutica, se tiene una muestra que hierve a temperatura constante de 100°C y se congela a 0°C. Sin embargo, al evaporarla completamente, deja un residuo blanco. ¿Qué tipo de sustancia es la muestra y por qué?',
+    options:["Sustancia pura, porque hierve y congela a temperatura constante","Mezcla homogénea, porque el residuo indica impurezas disueltas","Mezcla heterogénea, porque se ven partículas","Compuesto, porque tiene propiedades fijas"], correct:1,
+    fb:"Aunque hierve y se congela a temperaturas constantes (típicas de sustancias puras), la presencia de un residuo al evaporarse indica que contiene otras sustancias disueltas. Por lo tanto, es una mezcla homogénea." },
+  { cat:"Sustancias puras y mezclas", dificultad:"Razonamiento",
+    text:'En la industria de bebidas, se produce un jarabe de maíz de alta fructosa que tiene propiedades constantes en todos los lotes. ¿Qué tipo de sustancia es el jarabe y qué lo caracteriza?',
+    options:["Sustancia pura, porque tiene propiedades constantes","Mezcla homogénea, porque tiene composición uniforme","Mezcla heterogénea, porque contiene partículas","Compuesto, porque tiene fórmula química"], correct:1,
+    fb:"El jarabe de maíz de alta fructosa es una mezcla homogénea (solución) porque está compuesto por varios componentes (fructosa, glucosa, agua) distribuidos uniformemente, aunque tenga propiedades constantes por el control de calidad." },
+
+  // ---- 10-12: Tipos de mezclas aplicados ----
+  { cat:"Tipos de mezclas", dificultad:"Fácil",
+    text:'En la industria de pinturas, se utiliza una <b>suspensión</b> de pigmentos en un solvente. ¿Qué característica define a una suspensión?',
+    options:["Sus partículas son invisibles","Sus partículas sedimentan con el tiempo","Es completamente transparente","No se separa nunca"], correct:1,
+    fb:"Una suspensión se caracteriza porque sus partículas son lo suficientemente grandes como para sedimentar por acción de la gravedad con el tiempo." },
+  { cat:"Tipos de mezclas", dificultad:"Intermedia",
+    text:'En la industria láctea, la <b>crema batida</b> es una mezcla de aire atrapado en una red de grasa y agua. ¿Qué tipo de mezcla es y qué la caracteriza?',
+    options:["Solución, porque es homogénea","Suspensión, porque sedimenta","Coloide, porque es una espuma","Mezcla heterogénea, porque se ven burbujas"], correct:2,
+    fb:"La crema batida es un coloide específicamente una espuma, donde burbujas de gas (aire) están dispersas en una fase líquida (grasa y agua)." },
+  { cat:"Tipos de mezclas", dificultad:"Razonamiento",
+    text:'En la industria farmacéutica, se preparan jarabes que deben ser completamente transparentes y estables. ¿Qué tipo de mezcla deben ser para cumplir con estos requisitos?',
+    options:["Suspensión, porque es estable","Solución, porque es homogénea y estable","Mezcla heterogénea, porque es más natural","Coloide, porque es transparente"], correct:1,
+    fb:"Los jarabes deben ser soluciones (mezclas homogéneas) para garantizar que sean transparentes y que el principio activo esté completamente disuelto y estable en el tiempo." },
+
+  // ---- 13-17: Densidad - ejercicios numéricos aplicados (5 reactivos) ----
+  { cat:"Densidad", dificultad:"Intermedia",
+    text:'En la industria de bebidas, se produce un jugo concentrado con una densidad de <span class="data">1.25 g/mL</span>. Si se envasan <span class="data">2.5 L</span> de este jugo, ¿cuál es la masa total del jugo en gramos? (1 L = 1000 mL)',
+    open:true, correctAnswer:"3125",
+    fb:"Fórmula: m = ρ × V. V = 2.5 L × 1000 = 2500 mL. m = 1.25 g/mL × 2500 mL = 3,125 g." },
+  { cat:"Densidad", dificultad:"Intermedia",
+    text:'En una refinería, se tiene un tanque con <span class="data">850 kg</span> de gasolina con una densidad de <span class="data">0.74 kg/L</span>. ¿Cuál es el volumen ocupado por la gasolina en litros?',
+    open:true, correctAnswer:"1148.6",
+    fb:"Fórmula: V = m / ρ. V = 850 kg / 0.74 kg/L = 1,148.65 L ≈ 1,148.6 L." },
+  { cat:"Densidad", dificultad:"Razonamiento",
+    text:'En la industria farmacéutica, se necesita preparar <span class="data">500 mL</span> de una solución con una densidad de <span class="data">1.05 g/mL</span>. ¿Cuántos gramos de soluto se necesitan si el solvente tiene una densidad de 1.00 g/mL y se usa una concentración del 20% en masa? (masa de soluto = 20% de la masa total)',
+    open:true, correctAnswer:"105",
+    fb:"Masa total = ρ × V = 1.05 g/mL × 500 mL = 525 g. Masa de soluto = 20% × 525 g = 105 g." },
+  { cat:"Densidad", dificultad:"Razonamiento",
+    text:'En la industria alimentaria, se recibe un cargamento de aceite de oliva con una densidad de <span class="data">0.91 g/mL</span>. Si el cargamento tiene una masa de <span class="data">2,730 kg</span>, ¿cuántos litros de aceite se recibieron? (1 kg = 1000 g, 1 L = 1000 mL)',
+    open:true, correctAnswer:"3000",
+    fb:"m = 2,730 kg × 1000 = 2,730,000 g. V = m / ρ = 2,730,000 g / 0.91 g/mL = 3,000,000 mL = 3,000 L." },
+  { cat:"Densidad", dificultad:"Razonamiento",
+    text:'En la industria química, se mezclan <span class="data">2 L</span> de etanol (densidad 0.789 g/mL) con <span class="data">3 L</span> de agua (densidad 1.00 g/mL). Calcula la densidad de la mezcla asumiendo que los volúmenes son aditivos. (1 L = 1000 mL)',
+    open:true, correctAnswer:"0.9156",
+    fb:"Masa etanol = 0.789 g/mL × 2000 mL = 1,578 g. Masa agua = 1.00 g/mL × 3000 mL = 3,000 g. Masa total = 4,578 g. Volumen total = 5,000 mL. Densidad = 4,578 g / 5,000 mL = 0.9156 g/mL." },
+];
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+let studentName = "";
+let studentGroup = "";
+let current = 0;
+let answered = new Array(QUESTIONS.length).fill(null);
+let openResponses = new Array(QUESTIONS.length).fill("");
+
+/* =========================================================
+   ELEMENTOS
+   ========================================================= */
+const screenStart = document.getElementById('screenStart');
+const screenQuiz = document.getElementById('screenQuiz');
+const screenResult = document.getElementById('screenResult');
+const rulerWrap = document.getElementById('rulerWrap');
+const ruler = document.getElementById('ruler');
+const rulerLabel = document.getElementById('rulerLabel');
+const rulerPct = document.getElementById('rulerPct');
+
+const qCategory = document.getElementById('qCategory');
+const qCount = document.getElementById('qCount');
+const qText = document.getElementById('qText');
+const qOptions = document.getElementById('qOptions');
+const qOpenContainer = document.getElementById('qOpenContainer');
+const qOpenInput = document.getElementById('qOpenInput');
+const qFeedback = document.getElementById('qFeedback');
+const fbTitle = document.getElementById('fbTitle');
+const fbBody = document.getElementById('fbBody');
+const btnNext = document.getElementById('btnNext');
+const qTagContainer = document.getElementById('qTagContainer');
+
+/* construir ticks de la regla */
+QUESTIONS.forEach((_, i) => {
+  const t = document.createElement('div');
+  t.className = 'tick' + ((i+1) % 4 === 0 ? ' major' : '');
+  t.id = 'tick-' + i;
+  ruler.appendChild(t);
+});
+
+function updateRuler(){
+  QUESTIONS.forEach((_, i) => {
+    const t = document.getElementById('tick-' + i);
+    t.classList.remove('correct','wrong','current');
+    if (answered[i] === true) t.classList.add('correct');
+    else if (answered[i] === false) t.classList.add('wrong');
+    if (i === current) t.classList.add('current');
+  });
+  rulerLabel.textContent = `Pregunta ${current+1} de ${QUESTIONS.length}`;
+  const answeredCount = answered.filter(a => a !== null).length;
+  rulerPct.textContent = Math.round((answeredCount / QUESTIONS.length) * 100) + '%';
+}
+
+/* =========================================================
+   INICIO
+   ========================================================= */
+document.getElementById('btnStart').addEventListener('click', () => {
+  const name = document.getElementById('inpName').value.trim();
+  const group = document.getElementById('inpGroup').value.trim();
+  const err = document.getElementById('startErr');
+  if (!name || !group) {
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+  studentName = name;
+  studentGroup = group;
+  screenStart.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  rulerWrap.style.display = 'block';
+  renderQuestion();
+});
+
+/* =========================================================
+   RENDER PREGUNTA
+   ========================================================= */
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  qCategory.textContent = q.cat;
+  qCount.textContent = `Pregunta ${current+1}/${QUESTIONS.length}`;
+  
+  let tagClass = 'tag-razonamiento';
+  if (q.dificultad === 'Fácil') tagClass = 'tag-razonamiento';
+  else if (q.dificultad === 'Intermedia') tagClass = 'tag-intermedia';
+  qTagContainer.innerHTML = `<span class="${tagClass}">${q.dificultad}</span>`;
+  
+  qText.innerHTML = q.text;
+  qOptions.innerHTML = '';
+  qFeedback.classList.remove('show','ok','bad');
+  btnNext.disabled = true;
+  btnNext.textContent = current === QUESTIONS.length - 1 ? 'Ver resultados →' : 'Siguiente →';
+
+  const isOpen = q.open === true;
+  qOptions.style.display = isOpen ? 'none' : 'flex';
+  qOpenContainer.style.display = isOpen ? 'block' : 'none';
+  qOpenInput.value = openResponses[current] || '';
+
+  if (!isOpen) {
+    const letters = ['A','B','C','D'];
+    q.options.forEach((opt, idx) => {
+      const b = document.createElement('button');
+      b.className = 'option';
+      b.innerHTML = `<span class="tag">${letters[idx]}</span><span>${opt}</span>`;
+      b.addEventListener('click', () => selectOption(idx));
+      qOptions.appendChild(b);
+    });
+
+    if (answered[current] !== null) {
+      lockOptions(QUESTIONS[current].correct, answered[current] ? QUESTIONS[current].correct : -1);
+    }
+  } else {
+    qOpenInput.disabled = false;
+    qOpenInput.focus();
+    qOpenInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleOpenResponse();
+      }
+    });
+    if (answered[current] !== null) {
+      qOpenInput.disabled = true;
+      qFeedback.classList.add('show', answered[current] ? 'ok' : 'bad');
+      fbTitle.textContent = answered[current] ? '✓ Correcto' : '✗ Incorrecto';
+      fbBody.textContent = q.fb;
+      btnNext.disabled = false;
+    }
+  }
+  updateRuler();
+}
+
+function selectOption(idx){
+  const q = QUESTIONS[current];
+  const isCorrect = idx === q.correct;
+  answered[current] = isCorrect;
+  lockOptions(q.correct, idx);
+
+  qFeedback.classList.add('show', isCorrect ? 'ok' : 'bad');
+  fbTitle.textContent = isCorrect ? '✓ Correcto' : '✗ Incorrecto';
+  fbBody.textContent = q.fb;
+
+  btnNext.disabled = false;
+  updateRuler();
+}
+
+function lockOptions(correctIdx, selectedIdx){
+  const opts = qOptions.querySelectorAll('.option');
+  opts.forEach((b, idx) => {
+    b.disabled = true;
+    b.style.cursor = 'default';
+    if (idx === correctIdx) b.classList.add('reveal-correct');
+    if (idx === selectedIdx && idx === correctIdx) b.classList.add('selected-correct');
+    else if (idx === selectedIdx && idx !== correctIdx) b.classList.add('selected-wrong');
+  });
+}
+
+function handleOpenResponse(){
+  const q = QUESTIONS[current];
+  const userAnswer = qOpenInput.value.trim();
+  if (!userAnswer) return;
+  openResponses[current] = userAnswer;
+  const normalizedUser = userAnswer.replace(/[^0-9\-.]/g, '');
+  const normalizedCorrect = q.correctAnswer.replace(/[^0-9\-.]/g, '');
+  const userNum = parseFloat(normalizedUser);
+  const correctNum = parseFloat(normalizedCorrect);
+  const tolerance = Math.abs(correctNum) * 0.01;
+  const isCorrect = !isNaN(userNum) && !isNaN(correctNum) && Math.abs(userNum - correctNum) <= Math.max(tolerance, 0.1);
+
+  answered[current] = isCorrect;
+  qOpenInput.disabled = true;
+
+  qFeedback.classList.add('show', isCorrect ? 'ok' : 'bad');
+  fbTitle.textContent = isCorrect ? '✓ Correcto' : '✗ Incorrecto';
+  fbBody.textContent = q.fb + ` (Respuesta esperada: ${q.correctAnswer})`;
+
+  btnNext.disabled = false;
+  updateRuler();
+}
+
+btnNext.addEventListener('click', () => {
+  const q = QUESTIONS[current];
+  if (q.open && answered[current] === null) {
+    handleOpenResponse();
+    if (answered[current] === null) return;
+  }
+  if (current < QUESTIONS.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+/* =========================================================
+   RESULTADOS
+   ========================================================= */
+function showResults(){
+  screenQuiz.classList.add('hidden');
+  rulerWrap.style.display = 'none';
+  screenResult.classList.remove('hidden');
+
+  const correctCount = answered.filter(a => a === true).length;
+  const wrongCount = answered.filter(a => a === false).length;
+  const total = QUESTIONS.length;
+  const grade = (correctCount / total) * 100;
+
+  document.getElementById('resName').textContent = studentName;
+  document.getElementById('resGroup').textContent = 'Grupo: ' + studentGroup;
+  document.getElementById('resGrade').textContent = grade.toFixed(1);
+  document.getElementById('resCorrect').textContent = `${correctCount} aciertos`;
+  document.getElementById('resWrong').textContent = `${wrongCount} errores`;
+  document.getElementById('resDate').textContent = new Date().toLocaleString('es-MX', {
+    dateStyle:'long', timeStyle:'short'
+  });
+
+  const grade_num = document.getElementById('resGrade');
+  grade_num.style.color = grade >= 60 ? 'var(--correct)' : 'var(--wrong)';
+
+  const cats = {};
+  QUESTIONS.forEach((q, i) => {
+    if (!cats[q.cat]) cats[q.cat] = { correct:0, total:0 };
+    cats[q.cat].total++;
+    if (answered[i] === true) cats[q.cat].correct++;
+  });
+  const catBreakdown = document.getElementById('catBreakdown');
+  catBreakdown.innerHTML = '';
+  Object.keys(cats).forEach(cat => {
+    const row = document.createElement('div');
+    row.className = 'cat-row';
+    row.innerHTML = `<span>${cat}</span><span>${cats[cat].correct} / ${cats[cat].total}</span>`;
+    catBreakdown.appendChild(row);
+  });
+}
+
+document.getElementById('btnRestart').addEventListener('click', () => {
+  current = 0;
+  answered = new Array(QUESTIONS.length).fill(null);
+  openResponses = new Array(QUESTIONS.length).fill("");
+  screenResult.classList.add('hidden');
+  screenStart.classList.remove('hidden');
+  document.getElementById('inpName').value = '';
+  document.getElementById('inpGroup').value = '';
+});
+</script>
+</body>
+</html>
